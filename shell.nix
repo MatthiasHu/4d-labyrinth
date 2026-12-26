@@ -6,19 +6,19 @@ let
 
   f = { mkDerivation, adjunctions, array, base, bytestring
       , containers, filepath, lens, linear, MonadRandom, mtl, OpenGL
-      , sdl2, stdenv
+      , sdl2, lib
       }:
       mkDerivation {
         pname = "4d-labyrinth";
         version = "0.1.0.0";
-        src = ./4d-labyrinth;
+        src = ./.;
         isLibrary = false;
         isExecutable = true;
         executableHaskellDepends = [
           adjunctions array base bytestring containers filepath lens linear
           MonadRandom mtl OpenGL sdl2
         ];
-        license = stdenv.lib.licenses.gpl3;
+        license = lib.licenses.gpl3;
       };
 
   haskellPackages = if compiler == "default"
